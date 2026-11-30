@@ -111,7 +111,6 @@
     try { glOK = !!(window.maplibregl && L.maplibreGL && (!maplibregl.supported || maplibregl.supported())); } catch (e) { glOK = false; }
     if (glOK) {
       L.maplibreGL({ style: 'https://tiles.openfreemap.org/styles/dark', attribution: BASEMAP_ATTR }).addTo(state.map);
-      state.map.attributionControl.addAttribution(BASEMAP_ATTR);   // shown even before the style loads
     } else {
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
