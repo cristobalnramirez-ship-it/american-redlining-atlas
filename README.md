@@ -38,4 +38,4 @@ The pipeline never generates sample or placeholder values; if a source fails, th
 
 ## Credits
 
-Redlining data © Mapping Inequality, CC BY-NC-SA 4.0 (credited on the map). Basemap © OpenStreetMap contributors © CARTO. Census and EPA data are U.S. government works. Built with Leaflet, chroma.js and noUiSlider.
+Redlining data © Mapping Inequality, CC BY-NC-SA 4.0 (credited on the map). Basemap: [OpenFreeMap](https://openfreemap.org) dark style, © OpenMapTiles, data © OpenStreetMap contributors. Census and EPA data are U.S. government works. Built with Leaflet, chroma.js and noUiSlider.
