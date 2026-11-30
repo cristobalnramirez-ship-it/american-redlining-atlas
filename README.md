@@ -1,5 +1,7 @@
 # American Redlining Atlas
 
+**Live map:** https://cristobalnramirez.github.io/american-redlining-atlas/
+
 HOLC ("redlining") maps for 315 U.S. places, layered with current Census income and race data and EPA Toxics Release Inventory facility locations. New York City and Houston are featured with curated highway histories, timelines and political districts (plus FEMA floodplains for Houston).
 
 Link to a city with its slug, e.g. `index.html#houston` or `index.html#chicago_il`.
