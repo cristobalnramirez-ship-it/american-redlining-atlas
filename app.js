@@ -118,7 +118,7 @@
       }).addTo(state.map);
     }
     state.map.attributionControl.addAttribution(
-      'Redlining: <a href="https://dsl.richmond.edu/panorama/redlining/" target="_blank" rel="noopener">Mapping Inequality</a> (Nelson, Winling et al., CC BY-NC-SA)'
+      'Redlining: <a href="https://dsl.richmond.edu/panorama/redlining/" target="_blank" rel="noopener">Mapping Inequality</a> (Nelson, Winling et al., CC BY-NC)'
     );
     ALL_LAYERS.forEach(function (n) { state.layerGroups[n] = L.layerGroup(); });
   }

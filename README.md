@@ -17,7 +17,7 @@ python -m http.server 8000   # fetch() doesn't work from file://
 
 | Layer | Source | Notes |
 |---|---|---|
-| HOLC redlining | [Mapping Inequality](https://dsl.richmond.edu/panorama/redlining/) (Nelson, Winling et al., University of Richmond; CC BY-NC-SA 4.0), via its [census-tract crosswalk](https://github.com/americanpanorama/mapping-inequality-census-crosswalk) | Tract-split pieces are dissolved back into one polygon per HOLC area. Maps were drawn 1935–1940; exact years are shown only where verified (NYC 1938, Houston 1937). 98 places come from maps outside HOLC's standard City Survey and use their own categories. |
+| HOLC redlining | [Mapping Inequality](https://dsl.richmond.edu/panorama/redlining/) (Nelson, Winling et al., University of Richmond; CC BY-NC): original area boundaries from the [national download](https://dsl.richmond.edu/panorama/redlining/data), matched to each city by name (`scripts/use_original_holc.py`). | Maps were drawn 1935–1940; exact years are shown only where verified (NYC 1938, Houston 1937). 98 places come from maps outside HOLC's standard City Survey and use their own categories. |
 | Income, poverty, race & ethnicity | U.S. Census Bureau ACS 2018–2022 5-year, by tract | Suppressed values, tracts with under 50 residents, and special land-use tracts (98xx/99xx) show "No data". Not available for Connecticut cities (2022 planning-region change) or a few misconfigured places; those toggles are hidden. |
 | TRI facilities | EPA TRI facility registry | Locations, names and industry only; clipped to each city's map area. |
 | Featured-city history | Sources linked on every highway and timeline card | NYC: nycroads.com, NYC agencies, Furman Center. Houston: Baker Institute, Houston Freeways, NHC, HCFCD. |
@@ -31,13 +31,15 @@ python -m http.server 8000   # fetch() doesn't work from file://
 pip install shapely
 curl -L -o data/holc_national.geojson \
   https://raw.githubusercontent.com/americanpanorama/mapping-inequality-census-crosswalk/main/MIv3Areas_2010TractCrosswalk.geojson
+curl -L -o mappinginequality.json https://dsl.richmond.edu/panorama/redlining/static/mappinginequality.json
 cd scripts
 python generate_city.py --city chicago_il --api-key YOUR_CENSUS_KEY   # one city
 python clean_data.py                                                   # re-clean all cities
+python use_original_holc.py --mi ../mappinginequality.json             # original HOLC boundaries for every city
 ```
 
 The pipeline never generates sample or placeholder values; if a source fails, that layer is left out.
 
 ## Credits
 
-Redlining data © Mapping Inequality, CC BY-NC-SA 4.0 (credited on the map). Basemap: [OpenFreeMap](https://openfreemap.org) dark style, © OpenMapTiles, data © OpenStreetMap contributors. Census and EPA data are U.S. government works. Built with Leaflet, chroma.js and noUiSlider.
+Redlining data © Mapping Inequality, CC BY-NC (credited on the map). Basemap: [OpenFreeMap](https://openfreemap.org) dark style, © OpenMapTiles, data © OpenStreetMap contributors. Census and EPA data are U.S. government works. Built with Leaflet, chroma.js and noUiSlider.
