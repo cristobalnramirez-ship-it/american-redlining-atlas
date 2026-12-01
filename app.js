@@ -104,6 +104,9 @@
   // ── Map ────────────────────────────────────────────────────
   function initMap() {
     state.map = L.map('map', { center: [39.8283, -98.5795], zoom: 5 });
+    // Facility points get their own pane above all polygon layers, whatever order layers are switched on.
+    state.map.createPane('points');
+    state.map.getPane('points').style.zIndex = 450;
     // Basemap: OpenFreeMap's dark vector style (free, no API key). CARTO's raster tiles have
     // required a key since 2026-09-25. Falls back to OpenStreetMap raster tiles without WebGL.
     var BASEMAP_ATTR = '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
@@ -416,16 +419,26 @@
     }).addTo(group);
   }
 
+  // Circle area is proportional to on-site air releases (pounds), on the same scale as the Houston and Brownsville maps.
+  function triRadius(lb) { return lb > 0 ? Math.max(3, Math.min(30, 3 + 27 * Math.sqrt(lb / 1700000))) : 3; }
+  function lbs(v) { return v == null ? '—' : Math.round(v).toLocaleString() + ' lb'; }
+
   function buildPollutionLayer() {
     var group = state.layerGroups.pollution;
     group.clearLayers();
     var data = state.layerData.pollution;
     if (!data) return;
+    // Features come largest first, so smaller circles are drawn on top and stay clickable.
     data.features.forEach(function (f) {
-      var c = f.geometry.coordinates;
-      var m = L.circleMarker([c[1], c[0]], { radius: 5, fillColor: '#ff8c00', fillOpacity: 0.8, color: '#ffb366', weight: 1 });
+      var c = f.geometry.coordinates, p = f.properties, air = p.air_lb || 0;
+      var m = L.circleMarker([c[1], c[0]], {
+        pane: 'points', radius: triRadius(air),
+        fillColor: air > 0 ? '#ff8c00' : '#9ca3af', fillOpacity: air > 0 ? 0.55 : 0.6,
+        color: air > 0 ? '#ffb366' : '#d1d5db', weight: 1,
+      });
       onClick(m, function () { showInfoPanel(f, 'pollution'); });
-      m.bindTooltip(esc(f.properties.facility_name || 'TRI facility'), { className: 'dark-tooltip' });
+      m.bindTooltip('<strong>' + esc(p.facility_name || 'TRI facility') + '</strong><br>Air releases: ' + lbs(p.air_lb),
+        { className: 'dark-tooltip' });
       m.addTo(group);
     });
   }
@@ -525,10 +538,21 @@
             link('https://msc.fema.gov/portal/home', 'FEMA Flood Map Service Center') + '.'));
     },
     pollution: function (p) {
+      var m = (state.layerData.pollution || {}).metadata || {};
+      var chems = (p.top_chemicals || []).map(function (c) { return row(esc(c[0]), lbs(c[1])); }).join('');
       return '<h3>' + esc(p.facility_name || 'TRI facility') + '</h3>' +
-        section('EPA Toxics Release Inventory', row('Industry', esc(p.industry || '—')) + row('TRI ID', esc(p.tri_facility_id || '—'))) +
-        section('', note('Facility registered in EPA’s Toxics Release Inventory. Release amounts and chemicals are not loaded on this map; look the facility up in ' +
-          link('https://enviro.epa.gov/triexplorer/', 'TRI Explorer') + '.'));
+        section('Facility', (p.parent ? row('Parent company', esc(p.parent)) : '') + row('Industry', esc(p.industry || '—')) +
+          row('Address', esc(p.address || '—'))) +
+        (p.air_lb != null ? section('Reported releases (EPA TRI, ' + esc(m.year || '') + ')',
+          row('Released into the air on site', lbs(p.air_lb), 'color:var(--accent);font-weight:600;') +
+          row('…of which carcinogens', lbs(p.carcinogen_air_lb)) +
+          row('Total releases, incl. off-site disposal', lbs(p.total_lb)) +
+          row('Chemicals reported', p.n_chemicals != null ? p.n_chemicals : '—') +
+          (p.dioxin_g ? row('Dioxins (reported in grams)', p.dioxin_g + ' g') : '')) : '') +
+        (chems ? section('Largest air releases', chems) : '') +
+        section('', note('Self-reported to the U.S. EPA Toxics Release Inventory by facilities above reporting thresholds. ' +
+          'Releases are not the same as exposure or health risk. Carcinogens are chemicals TRI flags as OSHA carcinogens. TRI ID ' +
+          esc(p.tri_facility_id || '—') + '. Source: ' + link(m.source_url || 'https://www.epa.gov/toxics-release-inventory-tri-program', 'EPA TRI') + '.'));
     },
     political: function (p) {
       var c = partyColors[p.party] || partyColors.Unknown;

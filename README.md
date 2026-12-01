@@ -19,7 +19,7 @@ python -m http.server 8000   # fetch() doesn't work from file://
 |---|---|---|
 | HOLC redlining | [Mapping Inequality](https://dsl.richmond.edu/panorama/redlining/) (Nelson, Winling et al., University of Richmond; CC BY-NC): original area boundaries from the [national download](https://dsl.richmond.edu/panorama/redlining/data), matched to each city by name (`scripts/use_original_holc.py`). | Maps were drawn 1935–1940; exact years are shown only where verified (NYC 1938, Houston 1937). 98 places come from maps outside HOLC's standard City Survey and use their own categories. |
 | Income, poverty, race & ethnicity | U.S. Census Bureau ACS 2018–2022 5-year, by tract | Suppressed values, tracts with under 50 residents, and special land-use tracts (98xx/99xx) show "No data". Not available for Connecticut cities (2022 planning-region change) or a few misconfigured places; those toggles are hidden. |
-| TRI facilities | EPA TRI facility registry | Locations, names and industry only; clipped to each city's map area. |
+| Toxic releases | EPA TRI Basic Data File, all U.S. facilities, 2024 | Facilities inside each city's map area with self-reported releases by chemical (`scripts/build_tri_releases.py`). |
 | Featured-city history | Sources linked on every highway and timeline card | NYC: nycroads.com, NYC agencies, Furman Center. Houston: Baker Institute, Houston Freeways, NHC, HCFCD. |
 | Political districts (featured) | Census TIGERweb and city/county boundaries; officeholders in `data/officeholders.json` | As of 2026-09-27. Unknown officeholders are never assigned a party. |
 

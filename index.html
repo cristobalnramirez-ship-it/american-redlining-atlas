@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>American Redlining Atlas</title>
-  <meta name="description" content="HOLC redlining maps for 315 U.S. places, layered with current Census income and race data, EPA TRI facilities, and curated history for New York City and Houston.">
+  <meta name="description" content="HOLC redlining maps for 315 U.S. places, layered with current Census income and race data, EPA toxic-release data, and curated history for New York City and Houston.">
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -17,7 +17,7 @@
   <script src="https://unpkg.com/chroma-js@2.4.2/chroma.min.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/nouislider@15.7.1/dist/nouislider.min.css" />
   <script src="https://unpkg.com/nouislider@15.7.1/dist/nouislider.min.js"></script>
-  <link rel="stylesheet" href="style.css?v=20261130">
+  <link rel="stylesheet" href="style.css?v=20261130c">
 </head>
 <body>
   <header id="header">
@@ -116,11 +116,14 @@
         <label class="layer-toggle">
           <input type="checkbox" id="layer-pollution" data-layer="pollution">
           <span class="toggle-switch"></span>
-          <span class="layer-name">EPA Toxics Release Inventory Facilities</span>
+          <span class="layer-name">Toxic Releases (EPA)</span>
         </label>
         <div class="layer-legend" id="legend-pollution">
-          <div class="legend-item"><span class="legend-circle"></span> Registered TRI facility</div>
-          <p class="legend-note">Locations only; release amounts are not shown.</p>
+          <div class="legend-item"><span class="tri-dot" style="width:10px;height:10px"></span> 10,000 lb into the air</div>
+          <div class="legend-item"><span class="tri-dot" style="width:19px;height:19px"></span> 100,000 lb</div>
+          <div class="legend-item"><span class="tri-dot" style="width:47px;height:47px"></span> 1 million lb</div>
+          <div class="legend-item"><span class="tri-dot none" style="width:6px;height:6px"></span> No air releases reported</div>
+          <p class="legend-note">Facilities that reported to the EPA Toxics Release Inventory for 2024, sized by on-site air releases. TRI covers only listed industries above reporting thresholds, and releases are not exposure.</p>
         </div>
       </div>
 
@@ -184,13 +187,13 @@
       <ul>
         <li><strong>Redlining:</strong> Home Owners’ Loan Corporation maps (drawn 1935–1940) from <a href="https://dsl.richmond.edu/panorama/redlining/" target="_blank" rel="noopener">Mapping Inequality</a> (Robert K. Nelson, LaDale Winling, et al., University of Richmond; CC BY-NC): the original area boundaries from its <a href="https://dsl.richmond.edu/panorama/redlining/data" target="_blank" rel="noopener">national download</a>. Exact map years are given where verified (New York City 1938, Houston 1937); elsewhere the map shows “1930s”.</li>
         <li><strong>Income, poverty, race &amp; ethnicity:</strong> U.S. Census Bureau, American Community Survey 2018–2022 5-year estimates, by tract. Suppressed or unreliable estimates show as “No data”.</li>
-        <li><strong>Toxics Release Inventory:</strong> EPA TRI facility registry (locations only), clipped to each city’s map area.</li>
+        <li><strong>Toxic releases:</strong> U.S. EPA <a href="https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present" target="_blank" rel="noopener">Toxics Release Inventory</a> Basic Data File, all U.S. facilities, reporting year 2024: the facilities inside each city’s map area and their self-reported releases by chemical. Script: <code>scripts/build_tri_releases.py</code>.</li>
         <li><strong>Featured cities (New York City, Houston):</strong> curated highway histories and timelines with a source on each item; FEMA National Flood Hazard Layer (Houston); political districts from Census TIGERweb and city/county sources, officeholders as of Sept 27, 2026.</li>
       </ul>
       <p class="note">Census layers show a single recent period. HOLC maps recorded lending judgments that the FHA and private lenders were already applying; historians debate how much the maps themselves caused. Some places lack Census layers (for example, Connecticut cities, where the Census Bureau replaced counties with planning regions in 2022).</p>
     </div>
   </div>
 
-  <script src="app.js?v=20261130b"></script>
+  <script src="app.js?v=20261130c"></script>
 </body>
 </html>

@@ -1154,3 +1154,7 @@ body.no-timeline .sidebar { bottom: 0; }
 }
 
 .nocaps { text-transform: none; }
+
+.tri-dot { display: inline-block; border-radius: 50%; background: rgba(255, 140, 0, 0.55); border: 1px solid #ffb366;
+  margin-right: 8px; vertical-align: middle; flex-shrink: 0; }
+.tri-dot.none { background: rgba(156, 163, 175, 0.6); border-color: #d1d5db; }
